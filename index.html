@@ -39,25 +39,25 @@
 
 <body class="bg-cream text-ink font-sans antialiased min-h-screen flex flex-col">
 
-  <header class="px-4 pt-10 pb-7 text-center">
-    <p class="text-xs font-semibold uppercase tracking-[0.32em] text-bronze">Online időpontfoglalás</p>
-    <div id="headerSkeleton" class="animate-pulse mt-4 space-y-3" aria-hidden="true">
-      <div class="h-10 w-72 max-w-full mx-auto rounded-lg bg-sand"></div>
-      <div class="h-4 w-80 max-w-full mx-auto rounded bg-sand"></div>
+  <header class="px-4 pt-5 pb-4 sm:pt-10 sm:pb-7 text-center">
+    <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.25em] sm:tracking-[0.32em] text-bronze">Online időpontfoglalás</p>
+    <div id="headerSkeleton" class="animate-pulse mt-3 sm:mt-4 space-y-2 sm:space-y-3" aria-hidden="true">
+      <div class="h-8 sm:h-10 w-64 sm:w-72 max-w-full mx-auto rounded-lg bg-sand"></div>
+      <div class="h-3.5 sm:h-4 w-72 sm:w-80 max-w-full mx-auto rounded bg-sand"></div>
     </div>
-    <h1 data-salon="name" class="font-display text-4xl sm:text-5xl font-bold mt-2 tracking-tight"></h1>
-    <p data-salon="slogan" class="text-muted mt-2.5 max-w-lg mx-auto text-sm sm:text-base"></p>
+    <h1 data-salon="name" class="font-display text-3xl sm:text-5xl font-bold mt-1 sm:mt-2 tracking-tight"></h1>
+    <p data-salon="slogan" class="text-muted mt-1.5 sm:mt-2.5 max-w-lg mx-auto text-xs sm:text-base line-clamp-2 sm:line-clamp-none"></p>
   </header>
 
-  <main class="max-w-3xl w-full mx-auto px-4 pb-12 flex-1">
+  <main class="max-w-3xl w-full mx-auto px-3 sm:px-4 pb-8 sm:pb-12 flex-1">
 
     <!-- Betöltés alatti vázképernyő -->
-    <div id="skeleton" role="status" class="animate-pulse bg-white rounded-3xl border border-sand p-6 sm:p-8">
+    <div id="skeleton" role="status" class="animate-pulse bg-white rounded-3xl border border-sand p-4 sm:p-8">
       <span class="sr-only">Adatok betöltése…</span>
-      <div class="h-8 w-56 rounded-lg bg-sand mb-6"></div>
-      <div class="grid sm:grid-cols-2 gap-4">
-        <div class="h-64 rounded-2xl bg-cream"></div>
-        <div class="h-64 rounded-2xl bg-cream"></div>
+      <div class="h-7 sm:h-8 w-48 sm:w-56 mx-auto rounded-lg bg-sand mb-5 sm:mb-6"></div>
+      <div class="grid grid-cols-2 gap-3 sm:gap-4">
+        <div class="h-52 sm:h-64 rounded-2xl bg-cream"></div>
+        <div class="h-52 sm:h-64 rounded-2xl bg-cream"></div>
       </div>
     </div>
 
@@ -68,28 +68,28 @@
     </div>
 
     <div id="app" hidden>
-      <p id="notice" role="note" hidden class="mb-6 rounded-2xl border border-bronze-light bg-white px-4 py-3 text-center text-sm font-medium whitespace-pre-line break-words shadow-sm"></p>
+      <p id="notice" role="note" hidden class="mb-4 sm:mb-6 rounded-2xl border border-bronze-light bg-white px-4 py-2.5 sm:py-3 text-center text-xs sm:text-sm font-medium whitespace-pre-line break-words shadow-sm"></p>
 
       <!-- Folyamatjelző (4 lépés) -->
-      <ol id="progress" class="grid grid-cols-4 gap-2 mb-6 text-xs sm:text-sm" aria-label="A foglalás lépései">
-        <li class="border-t-4 pt-2 text-center">1. Részleg</li>
-        <li class="border-t-4 pt-2 text-center">2. Szolgáltatás</li>
-        <li class="border-t-4 pt-2 text-center">3. Időpont</li>
-        <li class="border-t-4 pt-2 text-center">4. Adatok</li>
+      <ol id="progress" class="grid grid-cols-4 gap-1.5 sm:gap-2 mb-4 sm:mb-6 text-[11px] sm:text-sm" aria-label="A foglalás lépései">
+        <li class="border-t-4 pt-1.5 sm:pt-2 text-center">1. Részleg</li>
+        <li class="border-t-4 pt-1.5 sm:pt-2 text-center">2. Szolgáltatás</li>
+        <li class="border-t-4 pt-1.5 sm:pt-2 text-center">3. Időpont</li>
+        <li class="border-t-4 pt-1.5 sm:pt-2 text-center">4. Adatok</li>
       </ol>
 
-      <div class="bg-white rounded-3xl shadow-sm border border-sand p-5 sm:p-8">
+      <div class="bg-white rounded-3xl shadow-sm border border-sand p-4 sm:p-8">
 
         <!-- 1. LÉPÉS: FŐ SZOLGÁLTATÁS / ÜZLETÁG VÁLASZTÁS -->
         <section data-step="1">
-          <div class="text-center max-w-md mx-auto mb-7">
-            <h2 tabindex="-1" class="font-display text-3xl sm:text-4xl font-bold outline-none">Melyik részlegünkre jössz?</h2>
-            <p class="text-muted text-sm mt-1.5">Válassz a körömstúdió és a barber szolgáltatások közül</p>
+          <div class="text-center max-w-md mx-auto mb-4 sm:mb-7">
+            <h2 tabindex="-1" class="font-display text-2xl sm:text-4xl font-bold outline-none">Melyik részlegünkre jössz?</h2>
+            <p class="text-muted text-xs sm:text-sm mt-1">Válassz a körömstúdió és a barber szolgáltatások közül</p>
           </div>
 
-          <p id="branchNotice" role="alert" hidden class="rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm p-4 mb-5"></p>
+          <p id="branchNotice" role="alert" hidden class="rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm p-4 mb-4 sm:mb-5"></p>
 
-          <div id="branches" class="grid sm:grid-cols-2 gap-5"></div>
+          <div id="branches" class="grid grid-cols-2 gap-3 sm:gap-5"></div>
         </section>
 
         <!-- 2. LÉPÉS: KONKRÉT SZOLGÁLTATÁS -->
@@ -221,7 +221,7 @@
     </div>
   </main>
 
-  <footer id="footer" hidden class="text-center text-sm text-muted px-4 pb-10 space-y-1">
+  <footer id="footer" hidden class="text-center text-sm text-muted px-4 pb-8 sm:pb-10 space-y-1">
     <p data-salon="address"></p>
     <p data-phone-block>Telefon: <a data-salon="phone" class="underline"></a></p>
   </footer>
@@ -278,67 +278,31 @@ const toIso = (d) => d.toISOString().slice(0, 10);
 const addDays = (iso, n) => { const d = utcDate(iso); d.setUTCDate(d.getUTCDate() + n); return toIso(d); };
 const activeBranch = () => salon.branches[state.branch];
 const isOpen = (iso) => Boolean(activeBranch()?.openingHours[utcDate(iso).getUTCDay() || 7]);
-const callUs = () => salon.settings.phone ? ` vagy hívj minket: ${salon.settings.phone}` : '';
-const longDate = (iso) => utcDate(iso).toLocaleDateString('hu-HU', {
-  timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric', weekday: 'long'
-});
-
-function el(tag, className, text) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text !== undefined) node.textContent = text;
-  return node;
-}
-
-async function api(url, options = {}, controller = new AbortController()) {
-  if (!CONFIG.API_URL.startsWith('https://')) throw new Error('Nincs beállítva az API URL.');
-  const timer = setTimeout(() => controller.abort(), 30000);
-  try {
-    const response = await fetch(url, { ...options, signal: controller.signal });
-    if (!response.ok) throw new Error('HTTP ' + response.status);
-    return await response.json();
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-// ──────────────────────────────── LÉPÉSEK ───────────────────────────────
-function goTo(step, focus = true) {
-  document.querySelectorAll('[data-step]').forEach((s) => { s.hidden = Number(s.dataset.step) !== step; });
-  $('progress').hidden = step === 5;
-  [...$('progress').children].forEach((li, i) => {
-    li.classList.toggle('border-bronze', i < step);
-    li.classList.toggle('border-sand', i >= step);
-    li.classList.toggle('text-muted', i >= step);
-    li.classList.toggle('font-semibold', i === step - 1);
-    if (i === step - 1) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
-  });
-  if (!focus) return;
-  document.querySelector(`[data-step="${step}"] h2`).focus({ preventScroll: true });
+const callUs = () => salon.settings.phone ? ` vagy hívj minket: ${salon.settings.phone}` : ''; const longDate = (iso) => utcDate(iso).toLocaleDateString('hu-HU', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' });  function el(tag, className, text) { const node = document.createElement(tag); if (className) node.className = className; if (text !== undefined) node.textContent = text; return node; }  async function api(url, options = {}, controller = new AbortController()) { if (!CONFIG.API_URL.startsWith('https://')) throw new Error('Nincs beállítva az API URL.'); const timer = setTimeout(() => controller.abort(), 30000); try { const response = await fetch(url, { ...options, signal: controller.signal }); if (!response.ok) throw new Error('HTTP ' + response.status); return await response.json(); } finally { clearTimeout(timer); } }  // ──────────────────────────────── LÉPÉSEK ─────────────────────────────── function goTo(step, focus = true) { document.querySelectorAll('[data-step]').forEach((s) => { s.hidden = Number(s.dataset.step) !== step; }); $('progress').hidden = step === 5; [...$('progress').children].forEach((li, i) => { li.classList.toggle('border-bronze', i < step); li.classList.toggle('border-sand', i >= step); li.classList.toggle('text-muted', i >= step); li.classList.toggle('font-semibold', i === step - 1); if (i === step - 1) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); }); if (!focus) return; document.querySelector(`[data-step="${step}"] h2`).focus({ preventScroll: true });
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 // ───────────────────── 1. FŐ SZOLGÁLTATÁS / ÜZLETÁG ─────────────────────
 const BRANCH_THEMES = {
   NAILS: {
-    tag: 'Körömstúdió & Manikűr',
+    tag: 'Körömstúdió',
     cardClass: 'bg-gradient-to-br from-[#fdf8f6] via-white to-[#f6eae6] border-[#e6d2cc] hover:border-rose-accent hover:shadow-xl hover:shadow-rose-accent/10 text-ink',
     iconWrapClass: 'bg-rose-soft text-rose-accent border border-[#ebd5d0]',
     tagClass: 'text-rose-dark',
     ctaClass: 'bg-rose-accent group-hover:bg-rose-dark text-white',
-    svg: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    svg: `<svg class="w-5 h-5 sm:w-7 sm:h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/>
             <path d="M5 17l.9 2.1L8 20l-2.1.9L5 23l-.9-2.1L2 20l2.1-.9L5 17z"/>
             <path d="M19 15l.7 1.6L21.3 17.3l-1.6.7L19 19.6l-.7-1.6-1.6-.7 1.6-.7L19 15z"/>
           </svg>`
   },
   BARBER: {
-    tag: 'Barber Shop & Férfi fodrászat',
+    tag: 'Barber Shop',
     cardClass: 'bg-gradient-to-br from-[#23201e] via-[#2b2724] to-[#191716] border-[#3d3732] hover:border-bronze-light hover:shadow-xl hover:shadow-black/20 text-white',
     iconWrapClass: 'bg-white/10 text-bronze-light border border-white/15',
     tagClass: 'text-bronze-light',
     ctaClass: 'bg-bronze group-hover:bg-bronze-light group-hover:text-ink text-white',
-    svg: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    svg: `<svg class="w-5 h-5 sm:w-7 sm:h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="6" cy="6" r="3"/>
             <circle cx="6" cy="18" r="3"/>
             <line x1="20" y1="4" x2="8.12" y2="15.88"/>
@@ -356,413 +320,14 @@ function renderBranches() {
     const count = salon.services.filter((s) => s.branch === key).length;
 
     const card = el('button',
-      `branch-card group relative flex flex-col justify-between text-left rounded-3xl border-2 p-6 sm:p-7 cursor-pointer ${theme.cardClass}`
+      `branch-card group relative flex flex-col justify-between text-left rounded-2xl sm:rounded-3xl border-2 p-3.5 sm:p-7 cursor-pointer ${theme.cardClass}`
     );
     card.type = 'button';
 
     const top = el('div');
-    const headerRow = el('div', 'flex items-center justify-between gap-3 mb-5');
-    const iconBox = el('div', `w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 ${theme.iconWrapClass}`);
+    const headerRow = el('div', 'flex items-center justify-between gap-2 mb-3 sm:mb-5');
+    const iconBox = el('div', `w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl flex items-center justify-center shrink-0 ${theme.iconWrapClass}`);
     iconBox.innerHTML = theme.svg;
 
     const badge = el('span',
-      `text-xs font-medium px-3 py-1 rounded-full ${key === 'BARBER' ? 'bg-white/10 text-stone-300' : 'bg-white text-muted border border-sand'}`,
-      `${count} szolgáltatás`
-    );
-    headerRow.append(iconBox, badge);
-
-    const subtitle = el('p', `text-xs font-semibold uppercase tracking-[0.2em] ${theme.tagClass}`, theme.tag);
-    const title = el('h3', 'font-display text-3xl sm:text-4xl font-bold mt-1.5 tracking-tight', branch.name);
-    const desc = el('p', `text-sm mt-2.5 leading-relaxed ${key === 'BARBER' ? 'text-stone-300' : 'text-muted'}`, branch.slogan);
-
-    top.append(headerRow, subtitle, title, desc);
-
-    const footer = el('div', 'mt-7 pt-4 border-t ' + (key === 'BARBER' ? 'border-white/10' : 'border-black/5'));
-    const cta = el('span',
-      `inline-flex items-center justify-between w-full rounded-xl px-4 py-3 text-sm font-semibold transition ${theme.ctaClass}`
-    );
-    cta.innerHTML = `<span>Időpontot foglalok</span><span aria-hidden="true" class="text-lg leading-none transition-transform group-hover:translate-x-1">→</span>`;
-    footer.append(cta);
-
-    card.append(top, footer);
-
-    card.addEventListener('click', () => {
-      if (state.branch !== key) {
-        state.service = null;
-        resetDate();
-      }
-      state.branch = key;
-      $('branchNotice').hidden = true;
-      $('serviceNotice').hidden = true;
-      $('toStep3').disabled = true;
-      $('branchBadge').textContent = branch.name;
-      renderServices();
-      goTo(2);
-    });
-
-    return card;
-  }));
-}
-
-// ───────────────────────────── 2. SZOLGÁLTATÁS ──────────────────────────
-function renderServices() {
-  const list = salon.services.filter((s) => s.branch === state.branch);
-
-  if (list.length === 0) {
-    $('services').replaceChildren(el('p', 'text-muted sm:col-span-2', 'Ebben a részlegben jelenleg nincs online foglalható szolgáltatás.'));
-    return;
-  }
-
-  $('services').replaceChildren(...list.map((service) => {
-    const selected = state.service === service;
-    const card = el('button', 'flex flex-col text-left rounded-2xl border-2 p-4 transition break-words ' +
-      (selected ? 'border-bronze bg-cream' : 'border-sand hover:border-bronze-light'));
-    card.type = 'button';
-    card.setAttribute('aria-pressed', selected);
-
-    const meta = el('span', 'flex justify-between items-baseline gap-2 mt-auto pt-3 text-sm');
-    meta.append(
-      el('span', 'text-muted', `${service.duration} perc`),
-      el('span', 'font-semibold text-bronze text-base', formatPrice(service.price))
-    );
-    card.append(el('span', 'block font-semibold', service.name));
-    if (service.description) card.append(el('span', 'block text-sm text-muted mt-1', service.description));
-    card.append(meta);
-
-    card.addEventListener('click', () => {
-      if (state.service !== service) resetDate();
-      state.service = service;
-      $('serviceNotice').hidden = true;
-      $('toStep3').disabled = false;
-      renderServices();
-      $('services').children[list.indexOf(service)].focus();
-    });
-    return card;
-  }));
-}
-
-// ───────────────────────────── 3. IDŐPONT ───────────────────────────────
-function resetDate() {
-  slotRequest?.abort();
-  slotRequest = null;
-  state.date = null;
-  state.time = null;
-  $('toStep4').disabled = true;
-  $('slots').replaceChildren();
-  $('spinner').hidden = true;
-  $('slotsMessage').hidden = true;
-  $('retrySlots').hidden = true;
-  $('slotsTitle').textContent = 'Válassz egy napot a naptárban.';
-}
-
-function renderCalendar() {
-  const today = todayIso();
-  const last = addDays(today, salon.maxDaysAhead);
-  const [year, month] = state.month.split('-').map(Number);
-  const first = new Date(Date.UTC(year, month - 1, 1, 12));
-  const dayCount = new Date(Date.UTC(year, month, 0, 12)).getUTCDate();
-  const offset = (first.getUTCDay() + 6) % 7;
-
-  $('monthLabel').textContent = first.toLocaleDateString('hu-HU', { timeZone: 'UTC', year: 'numeric', month: 'long' });
-  $('prevMonth').disabled = state.month <= today.slice(0, 7);
-  $('nextMonth').disabled = state.month >= last.slice(0, 7);
-
-  const cells = Array.from({ length: offset }, () => el('span'));
-  for (let day = 1; day <= dayCount; day++) {
-    const iso = `${state.month}-${String(day).padStart(2, '0')}`;
-    const disabled = iso < today || iso > last || !isOpen(iso);
-    const selected = iso === state.date;
-
-    const btn = el('button', 'aspect-square rounded-lg text-sm transition ' +
-      (selected ? 'bg-bronze text-white font-semibold'
-        : disabled ? 'text-stone-300 cursor-not-allowed'
-        : 'hover:bg-cream font-medium') +
-      (iso === today && !selected ? ' ring-1 ring-bronze-light' : ''), String(day));
-    btn.type = 'button';
-    btn.disabled = disabled;
-    btn.dataset.date = iso;
-    btn.setAttribute('aria-label', longDate(iso) + (isOpen(iso) ? '' : ', zárva'));
-    btn.setAttribute('aria-pressed', selected);
-    btn.addEventListener('click', () => selectDate(iso));
-    cells.push(btn);
-  }
-  $('calendar').replaceChildren(...cells);
-}
-
-function changeMonth(delta) {
-  const [year, month] = state.month.split('-').map(Number);
-  state.month = toIso(new Date(Date.UTC(year, month - 1 + delta, 1, 12))).slice(0, 7);
-  renderCalendar();
-}
-
-function selectDate(iso) {
-  resetDate();
-  state.date = iso;
-  renderCalendar();
-  loadSlots();
-}
-
-async function loadSlots() {
-  slotRequest?.abort();
-  const controller = new AbortController();
-  slotRequest = controller;
-
-  state.time = null;
-  $('toStep4').disabled = true;
-  $('slots').replaceChildren();
-  $('slotsMessage').hidden = true;
-  $('retrySlots').hidden = true;
-  $('spinner').hidden = false;
-  $('slotsTitle').textContent = longDate(state.date);
-
-  try {
-    const query = new URLSearchParams({ action: 'getSlots', date: state.date, serviceId: state.service.id });
-    const data = await api(`${CONFIG.API_URL}?${query}`, {}, controller);
-    if (slotRequest !== controller) return;
-    if (data.error === 'INVALID_SERVICE') return refreshServices(data.message);
-    if (!data.success) throw new Error(data.message);
-    if (data.duration !== state.service.duration) {
-      return refreshServices('A szolgáltatás időtartama időközben változott. Kérjük, válassz újra.');
-    }
-
-    if (data.slots.length === 0) {
-      $('slotsMessage').textContent = 'Erre a napra sajnos nincs szabad időpont. Kérjük, válassz másik napot.';
-      $('slotsMessage').hidden = false;
-    } else {
-      renderSlots(data.slots);
-    }
-  } catch (error) {
-    if (slotRequest !== controller) return;
-    console.error(error);
-    $('slotsMessage').textContent = `Nem sikerült betölteni az időpontokat. Próbáld újra,${callUs() || ' később'}.`;
-    $('slotsMessage').hidden = false;
-    $('retrySlots').hidden = false;
-  } finally {
-    if (slotRequest === controller) $('spinner').hidden = true;
-  }
-}
-
-function renderSlots(slots) {
-  const idle = 'rounded-lg border py-2.5 text-sm font-medium transition border-sand hover:border-bronze';
-  const active = 'rounded-lg border py-2.5 text-sm font-semibold transition border-bronze bg-bronze text-white';
-
-  $('slots').replaceChildren(...slots.map((time) => {
-    const btn = el('button', idle, time);
-    btn.type = 'button';
-    btn.setAttribute('aria-pressed', 'false');
-    btn.addEventListener('click', () => {
-      state.time = time;
-      [...$('slots').children].forEach((other) => {
-        other.className = other === btn ? active : idle;
-        other.setAttribute('aria-pressed', other === btn);
-      });
-      $('toStep4').disabled = false;
-    });
-    return btn;
-  }));
-}
-
-// ───────────────────────────── 4. BEKÜLDÉS ──────────────────────────────
-function renderSummary() {
-  $('summary').replaceChildren(
-    el('p', 'text-xs font-semibold uppercase tracking-wider text-bronze', activeBranch().name),
-    el('p', 'font-semibold text-base', state.service.name),
-    el('p', 'text-muted', `${longDate(state.date)}, ${state.time}`),
-    el('p', 'text-muted', `${state.service.duration} perc · ${formatPrice(state.service.price)}`)
-  );
-}
-
-function setSubmitting(busy) {
-  state.submitting = busy;
-  $('submitBtn').disabled = busy;
-  $('backTo3').disabled = busy;
-  $('submitSpinner').hidden = !busy;
-  $('submitText').textContent = busy ? 'Foglalás folyamatban…' : 'Foglalás véglegesítése';
-}
-
-function showFormError(message) {
-  $('formError').textContent = message;
-  $('formError').hidden = false;
-  $('formError').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-}
-
-async function submitBooking(event) {
-  event.preventDefault();
-  if (state.submitting) return;
-  $('formError').hidden = true;
-
-  const form = new FormData(event.target);
-  const field = (name) => String(form.get(name) || '').trim();
-
-  if (field('name').length < 2) return showFormError('Kérjük, add meg a neved.');
-  if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]{2,}$/.test(field('email'))) return showFormError('Kérjük, érvényes e-mail címet adj meg.');
-  if (!/^\+?[\d\s\/()-]{7,20}$/.test(field('phone'))) return showFormError('Kérjük, érvényes telefonszámot adj meg.');
-
-  const payload = {
-    name: field('name'),
-    email: field('email'),
-    phone: field('phone'),
-    notes: field('notes'),
-    website: field('website'),
-    branch: state.branch,
-    serviceId: state.service.id,
-    serviceName: state.service.name,
-    duration: state.service.duration,
-    price: state.service.price,
-    date: state.date,
-    time: state.time
-  };
-
-  setSubmitting(true);
-  try {
-    const data = await api(CONFIG.API_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload)
-    });
-
-    if (data.success) {
-      showSuccess(data, payload);
-    } else if (data.error === 'SLOT_TAKEN') {
-      goTo(3);
-      await loadSlots();
-      $('slotsMessage').textContent = data.message;
-      $('slotsMessage').hidden = false;
-    } else if (data.error === 'SERVICES_CHANGED' || data.error === 'INVALID_SERVICE') {
-      await refreshServices(data.message);
-    } else {
-      showFormError(data.message || 'A foglalás nem sikerült.');
-    }
-  } catch (error) {
-    console.error(error);
-    showFormError(`Nem kaptunk választ, ezért nem biztos, hogy a foglalás létrejött. Mielőtt újra próbálod, nézd meg az e-mailjeidet${callUs() && ',' + callUs()}.`);
-  } finally {
-    setSubmitting(false);
-  }
-}
-
-function showSuccess(data, payload) {
-  const booking = { ...payload, branchName: activeBranch().name, ...data.booking };
-  $('successMessage').textContent = data.message;
-
-  $('successDetails').replaceChildren(...[
-    ['Részleg', booking.branchName],
-    ['Szolgáltatás', booking.serviceName],
-    ['Időpont', `${longDate(booking.date)}, ${booking.time}`],
-    ['Időtartam', `${booking.duration} perc`],
-    ['Ár', formatPrice(booking.price)],
-    ['Helyszín', salon.settings.address],
-    ['Név', payload.name],
-    ['E-mail', payload.email]
-  ].map(([label, value]) => {
-    const row = el('div', 'flex justify-between gap-4 py-3');
-    row.append(el('dt', 'text-muted shrink-0', label), el('dd', 'font-medium text-right break-words min-w-0', value));
-    return row;
-  }));
-  goTo(5);
-}
-
-// ───────────────────────────── ADATBETÖLTÉS ─────────────────────────────
-async function fetchSalon() {
-  const data = await api(`${CONFIG.API_URL}?action=getInitData`);
-  if (!data.success) throw new Error(data.message);
-  return data;
-}
-
-function applySettings() {
-  const settings = salon.settings;
-  document.querySelectorAll('[data-salon]').forEach((node) => {
-    const key = node.dataset.salon;
-    node.textContent = settings[key === 'phoneText' ? 'phone' : key];
-    if (key === 'phone') node.href = 'tel:' + settings.phone.replace(/[^\d+]/g, '');
-  });
-  document.querySelectorAll('[data-phone-block]').forEach((n) => { n.hidden = !settings.phone; });
-  document.querySelectorAll('[data-email-block]').forEach((n) => { n.hidden = !settings.email; });
-  $('notice').textContent = settings.notice;
-  $('notice').hidden = !settings.notice;
-  document.title = `Online időpontfoglalás | ${settings.name}`;
-}
-
-function showLoading(loading) {
-  $('skeleton').hidden = !loading;
-  $('headerSkeleton').hidden = !loading;
-}
-
-async function init() {
-  $('loadError').hidden = true;
-  showLoading(true);
-  try {
-    salon = await fetchSalon();
-    applySettings();
-    startOver(false);
-    $('app').hidden = false;
-    $('footer').hidden = false;
-  } catch (error) {
-    console.error(error);
-    $('loadError').hidden = false;
-  } finally {
-    showLoading(false);
-  }
-}
-
-async function refreshServices(message) {
-  try {
-    salon = await fetchSalon();
-    applySettings();
-  } catch (error) {
-    console.error(error);
-  }
-  state.service = null;
-  resetDate();
-  $('toStep3').disabled = true;
-
-  if (state.branch && salon.branches[state.branch]) {
-    renderServices();
-    $('serviceNotice').textContent = message;
-    $('serviceNotice').hidden = false;
-    goTo(2);
-  } else {
-    state.branch = null;
-    renderBranches();
-    $('branchNotice').textContent = message;
-    $('branchNotice').hidden = false;
-    goTo(1);
-  }
-}
-
-// ──────────────────────────────── INDÍTÁS ───────────────────────────────
-function startOver(focus = true) {
-  state.branch = null;
-  state.service = null;
-  resetDate();
-  state.month = todayIso().slice(0, 7);
-  $('bookingForm').reset();
-  $('formError').hidden = true;
-  $('serviceNotice').hidden = true;
-  $('branchNotice').hidden = true;
-  $('toStep3').disabled = true;
-  renderBranches();
-  goTo(1, focus);
-}
-
-$('toStep3').addEventListener('click', () => {
-  $('serviceHint').textContent = `${activeBranch().name} · ${state.service.name} · ${state.service.duration} perc`;
-  state.month = todayIso().slice(0, 7);
-  renderCalendar();
-  goTo(3);
-});
-$('toStep4').addEventListener('click', () => { renderSummary(); $('formError').hidden = true; goTo(4); });
-document.querySelectorAll('[data-goto]').forEach((btn) =>
-  btn.addEventListener('click', () => goTo(Number(btn.dataset.goto))));
-$('prevMonth').addEventListener('click', () => changeMonth(-1));
-$('nextMonth').addEventListener('click', () => changeMonth(1));
-$('retrySlots').addEventListener('click', loadSlots);
-$('openPrivacy').addEventListener('click', () => $('privacy').showModal());
-$('bookingForm').addEventListener('submit', submitBooking);
-$('newBooking').addEventListener('click', () => startOver());
-$('retryInit').addEventListener('click', init);
-
-init();
-</script>
-</body>
-</html>
+      `text-[10px] sm:text-xs font-medium px-2 sm:px-3 py-0.5 sm:py-1 rounded-full whitespace-nowrap ${key === 'BARBER' ? 'bg-white/10 text-stone-300
