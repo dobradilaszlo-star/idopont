@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Online időpontfoglalás | Stílus Fodrászat</title>
+  <meta name="description" content="Prémium női és férfi hajvágás, modern festési technikák. Foglalj időpontot online!">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#f6f1e9',
+            sand: '#e6dccd',
+            ink: '#2b2a29',
+            muted: '#6f6860',
+            bronze: { DEFAULT: '#8c6a3f', dark: '#6f522f', light: '#c6a470' }
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    [hidden] { display: none !important; }
+    dialog::backdrop { background: rgba(43, 42, 41, .6); }
+  </style>
+</head>
+
+<body class="bg-cream text-ink font-sans antialiased min-h-screen">
+
+  <header class="px-4 pt-10 pb-8 text-center">
+    <p class="text-xs font-semibold uppercase tracking-[0.3em] text-bronze">Online időpontfoglalás</p>
+    <h1 data-salon="name" class="font-display text-4xl sm:text-5xl font-bold mt-3"></h1>
+    <p data-salon="slogan" class="text-muted mt-3 max-w-md mx-auto"></p>
+  </header>
+
+  <main class="max-w-2xl mx-auto px-4 pb-12">
+
+    <!-- Folyamatjelző -->
+    <ol id="progress" class="grid grid-cols-3 gap-2 mb-6 text-xs sm:text-sm" aria-label="A foglalás lépései">
+      <li class="border-t-4 pt-2 text-center">1. Szolgáltatás</li>
+      <li class="border-t-4 pt-2 text-center">2. Időpont</li>
+      <li class="border-t-4 pt-2 text-center">3. Adatok</li>
+    </ol>
+
+    <div class="bg-white rounded-2xl shadow-sm border border-sand p-5 sm:p-8">
+
+      <!-- 1. lépés -->
+      <section data-step="1">
+        <h2 tabindex="-1" class="font-display text-3xl font-bold mb-5 outline-none">Mit szeretnél?</h2>
+        <div id="services" class="grid sm:grid-cols-2 gap-3"></div>
+        <button type="button" id="toStep2" disabled
+          class="mt-6 w-full rounded-xl bg-bronze hover:bg-bronze-dark text-white font-semibold py-3.5 transition disabled:opacity-40 disabled:cursor-not-allowed">
+          Tovább az időponthoz
+        </button>
+      </section>
+
+      <!-- 2. lépés -->
+      <section data-step="2" hidden>
+        <h2 tabindex="-1" class="font-display text-3xl font-bold outline-none">Mikor jössz?</h2>
+        <p id="serviceHint" class="text-muted text-sm mt-1 mb-5"></p>
+
+        <div class="max-w-sm mx-auto">
+          <div class="flex items-center justify-between mb-3">
+            <button type="button" id="prevMonth" aria-label="Előző hónap"
+              class="w-10 h-10 rounded-full border border-sand text-xl hover:border-bronze disabled:opacity-30">‹</button>
+            <p id="monthLabel" class="font-semibold" aria-live="polite"></p>
+            <button type="button" id="nextMonth" aria-label="Következő hónap"
+              class="w-10 h-10 rounded-full border border-sand text-xl hover:border-bronze disabled:opacity-30">›</button>
+          </div>
+          <div class="grid grid-cols-7 text-center text-xs text-muted mb-1" aria-hidden="true">
+            <span>H</span><span>K</span><span>Sze</span><span>Cs</span><span>P</span><span>Szo</span><span>V</span>
+          </div>
+          <div id="calendar" class="grid grid-cols-7 gap-1"></div>
+        </div>
+
+        <div class="mt-6 border-t border-sand pt-5" aria-live="polite">
+          <p id="slotsTitle" class="font-semibold mb-3">Válassz egy napot a naptárban.</p>
+          <div id="spinner" hidden class="flex items-center justify-center gap-3 py-6 text-muted">
+            <span class="w-6 h-6 rounded-full border-2 border-sand border-t-bronze animate-spin"></span>
+            Szabad időpontok keresése…
+          </div>
+          <div id="slots" class="grid grid-cols-3 sm:grid-cols-5 gap-2"></div>
+          <p id="slotsMessage" hidden class="text-sm text-muted"></p>
+          <button type="button" id="retrySlots" hidden class="mt-3 text-sm font-semibold text-bronze underline">Újrapróbálom</button>
+        </div>
+
+        <div class="flex gap-3 mt-6">
+          <button type="button" data-goto="1" class="rounded-xl border border-sand px-5 py-3.5 font-medium hover:border-bronze">Vissza</button>
+          <button type="button" id="toStep3" disabled
+            class="flex-1 rounded-xl bg-bronze hover:bg-bronze-dark text-white font-semibold py-3.5 transition disabled:opacity-40 disabled:cursor-not-allowed">
+            Tovább az adatokhoz
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. lépés -->
+      <section data-step="3" hidden>
+        <h2 tabindex="-1" class="font-display text-3xl font-bold mb-4 outline-none">Az adataid</h2>
+        <div id="summary" class="rounded-xl bg-cream p-4 text-sm mb-5"></div>
+
+        <form id="bookingForm" class="space-y-4">
+          <label class="block">
+            <span class="text-sm font-medium">Név *</span>
+            <input name="name" required minlength="2" maxlength="80" autocomplete="name"
+              class="mt-1 w-full rounded-xl border border-sand px-4 py-3 focus:outline-none focus:ring-2 focus:ring-bronze-light">
+          </label>
+          <label class="block">
+            <span class="text-sm font-medium">E-mail cím *</span>
+            <input name="email" type="email" required maxlength="120" autocomplete="email"
+              class="mt-1 w-full rounded-xl border border-sand px-4 py-3 focus:outline-none focus:ring-2 focus:ring-bronze-light">
+          </label>
+          <label class="block">
+            <span class="text-sm font-medium">Telefonszám *</span>
+            <input name="phone" type="tel" required maxlength="20" autocomplete="tel" placeholder="+36 30 123 4567"
+              class="mt-1 w-full rounded-xl border border-sand px-4 py-3 focus:outline-none focus:ring-2 focus:ring-bronze-light">
+          </label>
+          <label class="block">
+            <span class="text-sm font-medium">Megjegyzés <span class="text-muted font-normal">(nem kötelező)</span></span>
+            <textarea name="notes" rows="3" maxlength="500"
+              class="mt-1 w-full rounded-xl border border-sand px-4 py-3 focus:outline-none focus:ring-2 focus:ring-bronze-light"></textarea>
+          </label>
+
+          <!-- Spamcsapda: ember nem látja, a bot kitölti -->
+          <div class="absolute -left-[9999px]" aria-hidden="true">
+            <input name="website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="flex gap-3 items-start text-sm">
+            <input id="gdpr" type="checkbox" required class="mt-0.5 w-5 h-5 shrink-0 accent-[#8c6a3f]">
+            <p>
+              <label for="gdpr">Elolvastam és elfogadom az</label>
+              <button type="button" id="openPrivacy" class="font-semibold text-bronze underline">adatkezelési tájékoztatót</button>. *
+            </p>
+          </div>
+
+          <p id="formError" role="alert" hidden class="rounded-xl bg-red-50 border border-red-200 text-red-800 text-sm p-4"></p>
+
+          <div class="flex gap-3 pt-2">
+            <button type="button" data-goto="2" id="backTo2" class="rounded-xl border border-sand px-5 py-3.5 font-medium hover:border-bronze disabled:opacity-40">Vissza</button>
+            <button type="submit" id="submitBtn"
+              class="flex-1 flex items-center justify-center gap-2 rounded-xl bg-bronze hover:bg-bronze-dark text-white font-semibold py-3.5 transition disabled:opacity-60 disabled:cursor-wait">
+              <span id="submitSpinner" hidden class="w-5 h-5 rounded-full border-2 border-white/40 border-t-white animate-spin"></span>
+              <span id="submitText">Foglalás véglegesítése</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 4. Visszaigazolás -->
+      <section data-step="4" hidden class="text-center">
+        <div class="mx-auto w-16 h-16 rounded-full bg-bronze text-white flex items-center justify-center text-3xl" aria-hidden="true">✓</div>
+        <h2 tabindex="-1" class="font-display text-3xl font-bold mt-4 outline-none">Várunk szeretettel!</h2>
+        <p id="successMessage" class="text-muted mt-2"></p>
+        <dl id="successDetails" class="text-left mt-6 divide-y divide-sand border-y border-sand text-sm"></dl>
+        <p class="text-sm text-muted mt-5">Ha mégsem tudsz eljönni, kérjük, mondd le telefonon:
+          <a data-salon="phone" class="font-semibold text-bronze underline whitespace-nowrap"></a>
+        </p>
+        <button type="button" id="newBooking" class="mt-6 rounded-xl border border-bronze text-bronze font-semibold px-6 py-3 hover:bg-cream">Új időpontot foglalok</button>
+      </section>
+    </div>
+  </main>
+
+  <footer class="text-center text-sm text-muted px-4 pb-10 space-y-1">
+    <p data-salon="address"></p>
+    <p>Telefon: <a data-salon="phone" class="underline"></a></p>
+  </footer>
+
+  <!-- Adatkezelési tájékoztató -->
+  <dialog id="privacy" aria-labelledby="privacyTitle" class="m-auto w-[92vw] max-w-lg max-h-[85vh] rounded-2xl p-0 text-ink">
+    <div class="p-6 space-y-3 text-sm leading-relaxed">
+      <h2 id="privacyTitle" class="font-display text-2xl font-bold">Adatkezelési tájékoztató</h2>
+      <p><strong>Adatkezelő:</strong> <span data-salon="name"></span>, <span data-salon="address"></span>, telefon: <span data-salon="phoneText"></span>, e-mail: <span data-salon="email"></span></p>
+      <p><strong>Kezelt adatok:</strong> név, e-mail cím, telefonszám, a választott szolgáltatás és időpont, valamint az általad önként megadott megjegyzés. Kérjük, a megjegyzésbe ne írj egészségügyi vagy más érzékeny adatot.</p>
+      <p><strong>Cél:</strong> az időpontfoglalás rögzítése, visszaigazolása és a veled való kapcsolattartás.</p>
+      <p><strong>Jogalap:</strong> a szolgáltatás igénybevételéhez, a szerződés teljesítéséhez és az azt megelőző lépésekhez szükséges adatkezelés (GDPR 6. cikk (1) bekezdés b) pont).</p>
+      <p><strong>Megőrzési idő:</strong> a foglalt időponttól számított <span data-salon="retention"></span>, ezt követően az adatokat töröljük.</p>
+      <p><strong>Adatfeldolgozók:</strong> Google (naptár, táblázat, e-mail-küldés, betűtípusok), Vercel Inc. (a weboldal tárhelye). Az oldal megjelenítéséhez a böngésződ a Tailwind CSS kiszolgálójához is kapcsolódik. Az adatok az Európai Gazdasági Térségen kívülre is továbbításra kerülhetnek.</p>
+      <p><strong>Jogaid:</strong> kérheted az adataidhoz való hozzáférést, azok helyesbítését, törlését, a kezelés korlátozását és az adatok hordozását. Kérésedet a fenti elérhetőségeken jelezheted.</p>
+      <p><strong>Panasz:</strong> Nemzeti Adatvédelmi és Információszabadság Hatóság (1055 Budapest, Falk Miksa utca 9–11., naih.hu), illetve bírósághoz is fordulhatsz.</p>
+      <form method="dialog" class="pt-2">
+        <button class="w-full rounded-xl bg-ink text-white font-semibold py-3">Bezárás</button>
+      </form>
+    </div>
+  </dialog>
+
+  <noscript><p class="text-center p-4">Az online foglaláshoz engedélyezd a JavaScriptet.</p></noscript>
+
+<script>
+// ───────────────────────────── BEÁLLÍTÁSOK ─────────────────────────────
+const CONFIG = {
+  API_URL: 'https://script.google.com/macros/s/AKfycbx1OMgFgw7nSC2NoErkcFhW1pOurbtaXMJQCpS0p30OVu6gO61b4tZpJFYIkSP1ss0/exec', // .../exec végű cím
+  name: 'Stílus Fodrászat',
+  slogan: 'Prémium női és férfi hajvágás, modern festési technikák.',
+  address: '2400 Dunaújváros, Minta utca 12.',
+  phone: '+36 30 123 4567',
+  email: 'info@pelda.hu',
+  retention: '1 év',
+  maxDaysAhead: 90 // egyezzen a Code.gs MAX_DAYS_AHEAD értékével
+};
+
+// A nevek, időtartamok és árak egyezzenek a Code.gs CONFIG.SERVICES listájával.
+const SERVICES = [
+  { name: 'Női hajvágás és szárítás', duration: 60,  price: 9500 },
+  { name: 'Férfi hajvágás',           duration: 30,  price: 5500 },
+  { name: 'Tőfestés és szárítás',     duration: 120, price: 16000 },
+  { name: 'Balayage / Melír',         duration: 180, price: 28000 }
+];
+
+// ──────────────────────────────── ÁLLAPOT ───────────────────────────────
+const state = { service: null, date: null, time: null, month: null, submitting: false };
+let slotRequest = null; // a folyamatban lévő lekérés megszakításához
+
+const $ = (id) => document.getElementById(id);
+
+// ──────────────────────────────── SEGÉDEK ───────────────────────────────
+const formatPrice = (n) => n.toLocaleString('hu-HU', { useGrouping: 'always' }) + ' Ft';
+
+// A dátumokat "YYYY-MM-DD" szövegként kezeljük, a "ma" a szalon időzónája szerint értendő.
+const todayIso = () => new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Europe/Budapest', year: 'numeric', month: '2-digit', day: '2-digit'
+}).format(new Date());
+
+const utcDate = (iso) => new Date(iso + 'T12:00:00Z');
+const toIso = (d) => d.toISOString().slice(0, 10);
+const addDays = (iso, n) => { const d = utcDate(iso); d.setUTCDate(d.getUTCDate() + n); return toIso(d); };
+const longDate = (iso) => utcDate(iso).toLocaleDateString('hu-HU', {
+  timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric', weekday: 'long'
+});
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+/** API-hívás időkorláttal. Az Apps Script első válasza lassú lehet. */
+async function api(url, options = {}, controller = new AbortController()) {
+  if (!CONFIG.API_URL.startsWith('https://')) throw new Error('Nincs beállítva az API URL.');
+  const timer = setTimeout(() => controller.abort(), 30000);
+  try {
+    const response = await fetch(url, { ...options, signal: controller.signal });
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    return await response.json();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+// ──────────────────────────────── LÉPÉSEK ───────────────────────────────
+function goTo(step) {
+  document.querySelectorAll('[data-step]').forEach((s) => { s.hidden = Number(s.dataset.step) !== step; });
+  $('progress').hidden = step === 4;
+  [...$('progress').children].forEach((li, i) => {
+    li.classList.toggle('border-bronze', i < step);
+    li.classList.toggle('border-sand', i >= step);
+    li.classList.toggle('text-muted', i >= step);
+    li.classList.toggle('font-semibold', i === step - 1);
+    if (i === step - 1) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+  });
+  document.querySelector(`[data-step="${step}"] h2`).focus({ preventScroll: true });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ───────────────────────────── 1. SZOLGÁLTATÁS ──────────────────────────
+function renderServices() {
+  $('services').replaceChildren(...SERVICES.map((service) => {
+    const selected = state.service === service;
+    const card = el('button', 'text-left rounded-xl border-2 p-4 transition ' +
+      (selected ? 'border-bronze bg-cream' : 'border-sand hover:border-bronze-light'));
+    card.type = 'button';
+    card.setAttribute('aria-pressed', selected);
+
+    const meta = el('span', 'flex justify-between items-baseline mt-3 text-sm');
+    meta.append(
+      el('span', 'text-muted', `${service.duration} perc`),
+      el('span', 'font-semibold text-bronze text-base', formatPrice(service.price))
+    );
+    card.append(el('span', 'block font-semibold', service.name), meta);
+
+    card.addEventListener('click', () => {
+      if (state.service !== service) resetDate(); // más időtartam: más szabad sávok
+      state.service = service;
+      $('toStep2').disabled = false;
+      renderServices();
+      $('services').children[SERVICES.indexOf(service)].focus();
+    });
+    return card;
+  }));
+}
+
+// ───────────────────────────── 2. IDŐPONT ───────────────────────────────
+function resetDate() {
+  slotRequest?.abort();
+  slotRequest = null;
+  state.date = null;
+  state.time = null;
+  $('toStep3').disabled = true;
+  $('slots').replaceChildren();
+  $('spinner').hidden = true;
+  $('slotsMessage').hidden = true;
+  $('retrySlots').hidden = true;
+  $('slotsTitle').textContent = 'Válassz egy napot a naptárban.';
+}
+
+function renderCalendar() {
+  const today = todayIso();
+  const last = addDays(today, CONFIG.maxDaysAhead);
+  const [year, month] = state.month.split('-').map(Number);
+  const first = new Date(Date.UTC(year, month - 1, 1, 12));
+  const dayCount = new Date(Date.UTC(year, month, 0, 12)).getUTCDate();
+  const offset = (first.getUTCDay() + 6) % 7; // hétfővel kezdődő hét
+
+  $('monthLabel').textContent = first.toLocaleDateString('hu-HU', { timeZone: 'UTC', year: 'numeric', month: 'long' });
+  $('prevMonth').disabled = state.month <= today.slice(0, 7);
+  $('nextMonth').disabled = state.month >= last.slice(0, 7);
+
+  const cells = Array.from({ length: offset }, () => el('span'));
+  for (let day = 1; day <= dayCount; day++) {
+    const iso = `${state.month}-${String(day).padStart(2, '0')}`;
+    const disabled = iso < today || iso > last || utcDate(iso).getUTCDay() === 0;
+    const selected = iso === state.date;
+
+    const btn = el('button', 'aspect-square rounded-lg text-sm transition ' +
+      (selected ? 'bg-bronze text-white font-semibold'
+        : disabled ? 'text-stone-300 cursor-not-allowed'
+        : 'hover:bg-cream font-medium') +
+      (iso === today && !selected ? ' ring-1 ring-bronze-light' : ''), String(day));
+    btn.type = 'button';
+    btn.disabled = disabled;
+    btn.dataset.date = iso;
+    btn.setAttribute('aria-label', longDate(iso));
+    btn.setAttribute('aria-pressed', selected);
+    btn.addEventListener('click', () => selectDate(iso));
+    cells.push(btn);
+  }
+  $('calendar').replaceChildren(...cells);
+}
+
+function changeMonth(delta) {
+  const [year, month] = state.month.split('-').map(Number);
+  state.month = toIso(new Date(Date.UTC(year, month - 1 + delta, 1, 12))).slice(0, 7);
+  renderCalendar();
+}
+
+function selectDate(iso) {
+  resetDate();
+  state.date = iso;
+  renderCalendar();
+  loadSlots();
+}
+
+async function loadSlots() {
+  slotRequest?.abort();
+  const controller = new AbortController();
+  slotRequest = controller;
+
+  state.time = null;
+  $('toStep3').disabled = true;
+  $('slots').replaceChildren();
+  $('slotsMessage').hidden = true;
+  $('retrySlots').hidden = true;
+  $('spinner').hidden = false;
+  $('slotsTitle').textContent = longDate(state.date);
+
+  try {
+    const query = new URLSearchParams({ date: state.date, duration: state.service.duration });
+    const data = await api(`${CONFIG.API_URL}?${query}`, {}, controller);
+    if (slotRequest !== controller) return; // közben másik napot választott
+    if (!data.success) throw new Error(data.message);
+
+    if (data.slots.length === 0) {
+      $('slotsMessage').textContent = 'Erre a napra sajnos nincs szabad időpont. Kérjük, válassz másik napot.';
+      $('slotsMessage').hidden = false;
+    } else {
+      renderSlots(data.slots);
+    }
+  } catch (error) {
+    if (slotRequest !== controller) return;
+    console.error(error);
+    $('slotsMessage').textContent = `Nem sikerült betölteni az időpontokat. Próbáld újra, vagy hívj minket: ${CONFIG.phone}`;
+    $('slotsMessage').hidden = false;
+    $('retrySlots').hidden = false;
+  } finally {
+    if (slotRequest === controller) $('spinner').hidden = true;
+  }
+}
+
+function renderSlots(slots) {
+  const idle = 'rounded-lg border py-2.5 text-sm font-medium transition border-sand hover:border-bronze';
+  const active = 'rounded-lg border py-2.5 text-sm font-semibold transition border-bronze bg-bronze text-white';
+
+  $('slots').replaceChildren(...slots.map((time) => {
+    const btn = el('button', idle, time);
+    btn.type = 'button';
+    btn.setAttribute('aria-pressed', 'false');
+    btn.addEventListener('click', () => {
+      state.time = time;
+      [...$('slots').children].forEach((other) => {
+        other.className = other === btn ? active : idle;
+        other.setAttribute('aria-pressed', other === btn);
+      });
+      $('toStep3').disabled = false;
+    });
+    return btn;
+  }));
+}
+
+// ───────────────────────────── 3. BEKÜLDÉS ──────────────────────────────
+function renderSummary() {
+  $('summary').replaceChildren(
+    el('p', 'font-semibold', state.service.name),
+    el('p', 'text-muted', `${longDate(state.date)}, ${state.time}`),
+    el('p', 'text-muted', `${state.service.duration} perc · ${formatPrice(state.service.price)}`)
+  );
+}
+
+function setSubmitting(busy) {
+  state.submitting = busy;
+  $('submitBtn').disabled = busy;
+  $('backTo2').disabled = busy;
+  $('submitSpinner').hidden = !busy;
+  $('submitText').textContent = busy ? 'Foglalás folyamatban…' : 'Foglalás véglegesítése';
+}
+
+function showFormError(message) {
+  $('formError').textContent = message;
+  $('formError').hidden = false;
+  $('formError').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+
+async function submitBooking(event) {
+  event.preventDefault();
+  if (state.submitting) return; // dupla kattintás ellen
+  $('formError').hidden = true;
+
+  const form = new FormData(event.target);
+  const field = (name) => String(form.get(name) || '').trim();
+
+  // Ugyanaz a szabály, mint a szerveren.
+  if (field('name').length < 2) return showFormError('Kérjük, add meg a neved.');
+  if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]{2,}$/.test(field('email'))) return showFormError('Kérjük, érvényes e-mail címet adj meg.');
+  if (!/^\+?[\d\s\/()-]{7,20}$/.test(field('phone'))) return showFormError('Kérjük, érvényes telefonszámot adj meg.');
+
+  const payload = {
+    name: field('name'),
+    email: field('email'),
+    phone: field('phone'),
+    notes: field('notes'),
+    website: field('website'),
+    serviceName: state.service.name,
+    duration: state.service.duration,
+    price: state.service.price,
+    date: state.date,
+    time: state.time
+  };
+
+  setSubmitting(true);
+  try {
+    const data = await api(CONFIG.API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // nincs CORS preflight
+      body: JSON.stringify(payload)
+    });
+
+    if (data.success) {
+      showSuccess(data, payload);
+    } else if (data.error === 'SLOT_TAKEN') {
+      goTo(2);
+      await loadSlots();
+      $('slotsMessage').textContent = data.message;
+      $('slotsMessage').hidden = false;
+    } else {
+      showFormError(data.message || 'A foglalás nem sikerült.');
+    }
+  } catch (error) {
+    // Hálózati hibánál nem tudható, hogy a szerver rögzítette-e a foglalást.
+    console.error(error);
+    showFormError(`Nem kaptunk választ, ezért nem biztos, hogy a foglalás létrejött. Mielőtt újra próbálod, nézd meg az e-mailjeidet, vagy hívj minket: ${CONFIG.phone}`);
+  } finally {
+    setSubmitting(false);
+  }
+}
+
+function showSuccess(data, payload) {
+  const booking = { ...payload, ...data.booking }; // a szerver adatai az irányadók
+  $('successMessage').textContent = data.message;
+
+  $('successDetails').replaceChildren(...[
+    ['Szolgáltatás', booking.serviceName],
+    ['Időpont', `${longDate(booking.date)}, ${booking.time}`],
+    ['Időtartam', `${booking.duration} perc`],
+    ['Ár', formatPrice(booking.price)],
+    ['Helyszín', CONFIG.address],
+    ['Név', payload.name],
+    ['E-mail', payload.email]
+  ].map(([label, value]) => {
+    const row = el('div', 'flex justify-between gap-4 py-3');
+    row.append(el('dt', 'text-muted shrink-0', label), el('dd', 'font-medium text-right break-words min-w-0', value));
+    return row;
+  }));
+  goTo(4);
+}
+
+// ──────────────────────────────── INDÍTÁS ───────────────────────────────
+function startOver() {
+  state.service = null;
+  resetDate();
+  state.month = todayIso().slice(0, 7);
+  $('bookingForm').reset();
+  $('formError').hidden = true;
+  $('toStep2').disabled = true;
+  renderServices();
+  goTo(1);
+}
+
+document.querySelectorAll('[data-salon]').forEach((node) => {
+  const key = node.dataset.salon;
+  node.textContent = key === 'phoneText' ? CONFIG.phone : CONFIG[key];
+  if (key === 'phone') node.href = 'tel:' + CONFIG.phone.replace(/[^\d+]/g, '');
+});
+document.title = `Online időpontfoglalás | ${CONFIG.name}`;
+
+$('toStep2').addEventListener('click', () => {
+  $('serviceHint').textContent = `${state.service.name} · ${state.service.duration} perc`;
+  renderCalendar();
+  goTo(2);
+});
+$('toStep3').addEventListener('click', () => { renderSummary(); $('formError').hidden = true; goTo(3); });
+document.querySelectorAll('[data-goto]').forEach((btn) =>
+  btn.addEventListener('click', () => goTo(Number(btn.dataset.goto))));
+$('prevMonth').addEventListener('click', () => changeMonth(-1));
+$('nextMonth').addEventListener('click', () => changeMonth(1));
+$('retrySlots').addEventListener('click', loadSlots);
+$('openPrivacy').addEventListener('click', () => $('privacy').showModal());
+$('bookingForm').addEventListener('submit', submitBooking);
+$('newBooking').addEventListener('click', startOver);
+
+startOver();
+</script>
+</body>
+</html>
